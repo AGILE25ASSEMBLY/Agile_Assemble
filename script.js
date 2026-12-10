@@ -276,5 +276,5 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     loadTeamSection('team-grid', 'team.json', 'Team information is being updated. Check back soon.');
-    loadTeamSection('arm-team-grid', 'arm_team.json', 'ARM - Automation Team details are being updated. Check back soon.');
+    loadTeamSection('amr-team-grid', 'amr_team.json', 'AMR - Automation Team details are being updated. Check back soon.');
 });

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Priyadharshini K",
+    "designation": "Sensor Integration Engineer",
+    "skills": ["LiDAR", "IMU", "IR", "Encoders"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/priyadharshini_K.jpeg"
+  },
+  {
+    "name": "Govindraj M",
+    "designation": "Mechanical Analysis Engineer",
+    "skills": ["Load Calculation", "Stability", "Material Selection"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/govindraj.jpeg"
+  },
+  {
+    "name": "Priyadharshini V",
+    "designation": "Sensor and Communication Engineer",
+    "skills": ["WiFi", "Ultrasonic", "IR", "Bluetooth"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/priyadharshini_V.jpeg"
+  },
+  {
+    "name": "Viveka.M",
+    "designation": "Sensor and Communication Engineer",
+    "skills": ["WiFi", "Ultrasonic", "IR", "Bluetooth"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/viveka.jpeg"
+  },
+  {
+    "name": "Sriganesh KC",
+    "designation": "Electrical Design Engineer",
+    "skills": ["Electrical Wiring", "Circuit Design"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/sri_ganesh.jpeg"
+  },
+  {
+    "name": "Bennette G Prakash",
+    "designation": "Embedded Systems Engineer",
+    "skills": ["Embedded C", "C++", "Microcontrollers"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/bennette.jpeg"
+  },
+  {
+    "name": "Harish Raghavendera V",
+    "designation": "Front End / 3D Graphics Engineer",
+    "skills": ["MERN Stack", "Python", "Blender", "Power BI", "AI Chat Bot (GPT)"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/"
+  },
+  {
+    "name": "Adarsh G",
+    "designation": "QA and Release Engineer",
+    "skills": [
+      "GitHub Actions / GitLab CI / Jenkins",
+      "Azure DevOps",
+      "DVC (Data Version Control)",
+      "Docker & NVIDIA Container Toolkit",
+      "Playwright",
+      "OpenCV"
+    ],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/"
+  },
+  {
+    "name": "Yashwanth N V",
+    "designation": "System Engineer",
+    "skills": ["Backend Development", "Python", "HTML", "CSS", "JavaScript", "Neo4j"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/"
+  }
+]
