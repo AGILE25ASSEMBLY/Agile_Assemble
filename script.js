@@ -191,62 +191,90 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
-    // 7. Load Team Members from team.json
-    const teamGrid = document.getElementById('team-grid');
+    // 7. Load Team Members from JSON data files
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[char]));
 
-    if (teamGrid) {
-        fetch('team.json')
+    const renderTeamCard = (member, index) => {
+        const name = (member.name || '').trim();
+        const designation = (member.designation || '').trim();
+        const initials = name
+            .split(/\s+/)
+            .filter(Boolean)
+            .map(w => w[0])
+            .join('')
+            .toUpperCase();
+
+        const roleLower = designation.toLowerCase();
+        const isLeadership = roleLower.includes('founder') || roleLower.includes('director') || roleLower.includes('cto');
+        const leadershipBadge = isLeadership ? '<div class="leadership-badge">Leadership</div>' : '';
+        const cardClass = isLeadership ? 'glass-card team-member leadership-card' : 'glass-card team-member';
+
+        const skillsHTML = (Array.isArray(member.skills) ? member.skills : [])
+            .filter(skill => String(skill).trim() !== '')
+            .map(skill => `<span class="member-chip">${escapeHtml(skill)}</span>`)
+            .join('');
+
+        const photoPath = (member.photo || '').trim();
+        const hasPhoto = Boolean(photoPath && !photoPath.endsWith('/'));
+        const photoHTML = hasPhoto
+            ? `<img src="${escapeHtml(photoPath)}" alt="${escapeHtml(name)}" class="member-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+               <div class="member-avatar" style="display: none;">${escapeHtml(initials)}</div>`
+            : `<div class="member-avatar">${escapeHtml(initials)}</div>`;
+
+        const linkedinUrl = (member.linkedin || '').trim();
+        const linkedinHTML = linkedinUrl && linkedinUrl !== 'https://linkedin.com/in/'
+            ? `<a href="${escapeHtml(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="member-linkedin" aria-label="LinkedIn profile of ${escapeHtml(name)}">
+                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+               </a>`
+            : '';
+
+        return `
+            <article class="${cardClass}" style="animation-delay: ${index * 0.08}s;">
+                ${leadershipBadge}
+                <div class="member-photo-wrapper">
+                    ${photoHTML}
+                </div>
+                <h4 class="member-name">${escapeHtml(name)}</h4>
+                <span class="member-role">${escapeHtml(designation)}</span>
+                <div class="member-skills">${skillsHTML}</div>
+                ${linkedinHTML}
+            </article>
+        `;
+    };
+
+    const loadTeamSection = (gridId, jsonPath, emptyMessage) => {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+
+        fetch(jsonPath)
             .then(response => {
-                if (!response.ok) throw new Error('Failed to load team data');
+                if (!response.ok) throw new Error(`Failed to load team data from ${jsonPath}`);
                 return response.json();
             })
             .then(members => {
-                teamGrid.innerHTML = members.map((member, index) => {
-                    const initials = member.name
-                        .split(' ')
-                        .map(w => w[0])
-                        .join('')
-                        .toUpperCase();
+                const validMembers = Array.isArray(members)
+                    ? members.filter(member => member && typeof member.name === 'string' && member.name.trim() !== '')
+                    : [];
 
-                    const isLeadership = member.designation.toLowerCase().includes('founder') || member.designation.toLowerCase().includes('director') || member.designation.toLowerCase().includes('cto');
-                    const leadershipBadge = isLeadership ? '<div class="leadership-badge">Leadership</div>' : '';
-                    const cardClass = isLeadership ? 'glass-card team-member leadership-card' : 'glass-card team-member';
-
-                    const skillsHTML = member.skills
-                        .map(skill => `<span class="member-chip">${skill}</span>`)
-                        .join('');
-
-                    const photoHTML = member.photo
-                        ? `<img src="${member.photo}" alt="${member.name}" class="member-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                           <div class="member-avatar" style="display: none;">${initials}</div>`
-                        : `<div class="member-avatar">${initials}</div>`;
-
-                    const linkedinHTML = member.linkedin && member.linkedin !== 'https://linkedin.com/in/'
-                        ? `<a href="${member.linkedin}" target="_blank" rel="noopener noreferrer" class="member-linkedin" aria-label="LinkedIn profile of ${member.name}">
-                             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                           </a>`
-                        : '';
-
-                    return `
-                        <div class="${cardClass}" style="animation-delay: ${index * 0.08}s;">
-                            ${leadershipBadge}
-                            <div class="member-photo-wrapper">
-                                ${photoHTML}
-                            </div>
-                            <h4 class="member-name">${member.name}</h4>
-                            <span class="member-role">${member.designation}</span>
-                            <div class="member-skills">${skillsHTML}</div>
-                            ${linkedinHTML}
-                        </div>
-                    `;
-                }).join('');
+                grid.innerHTML = validMembers.length > 0
+                    ? validMembers.map(renderTeamCard).join('')
+                    : `<p style="text-align: center; color: var(--text-muted); grid-column: 1 / -1;">${escapeHtml(emptyMessage)}</p>`;
 
                 // Re-observe the team grid for reveal animation
-                revealObserver.observe(teamGrid);
+                revealObserver.observe(grid);
             })
             .catch(error => {
-                console.warn('Team data could not be loaded:', error);
-                teamGrid.innerHTML = '<p style="text-align: center; color: var(--text-muted); grid-column: 1 / -1;">Team information is being updated. Check back soon.</p>';
+                console.warn(`Team data (${jsonPath}) could not be loaded:`, error);
+                grid.innerHTML = `<p style="text-align: center; color: var(--text-muted); grid-column: 1 / -1;">${escapeHtml(emptyMessage)}</p>`;
             });
-    }
+    };
+
+    loadTeamSection('team-grid', 'team.json', 'Team information is being updated. Check back soon.');
+    loadTeamSection('arm-team-grid', 'arm_team.json', 'ARM - Automation Team details are being updated. Check back soon.');
 });
