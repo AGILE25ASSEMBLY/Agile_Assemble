@@ -4,14 +4,7 @@
     "designation": "Sensor Integration Engineer",
     "skills": ["LiDAR", "IMU", "IR", "Encoders"],
     "linkedin": "https://linkedin.com/in/",
-    "photo": "amrteam_photo/priyadharshini_K.jpeg"
-  },
-  {
-    "name": "Govindraj M",
-    "designation": "Mechanical Analysis Engineer",
-    "skills": ["Load Calculation", "Stability", "Material Selection"],
-    "linkedin": "https://linkedin.com/in/",
-    "photo": "amrteam_photo/govindraj.jpeg"
+    "photo": "amrteam_photo/priya.png"
   },
   {
     "name": "Priyadharshini V",
@@ -26,6 +19,13 @@
     "skills": ["WiFi", "Ultrasonic", "IR", "Bluetooth"],
     "linkedin": "https://linkedin.com/in/",
     "photo": "amrteam_photo/viveka.jpeg"
+  },
+  {
+    "name": "Govindraj M",
+    "designation": "Mechanical Analysis Engineer",
+    "skills": ["Load Calculation", "Stability", "Material Selection"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/govindraj.jpeg"
   },
   {
     "name": "Sriganesh KC",
@@ -46,7 +46,7 @@
     "designation": "Front End / 3D Graphics Engineer",
     "skills": ["MERN Stack", "Python", "Blender", "Power BI", "AI Chat Bot (GPT)"],
     "linkedin": "https://linkedin.com/in/",
-    "photo": "amrteam_photo/"
+    "photo": "amrteam_photo/harish raghavendera.jpeg"
   },
   {
     "name": "Adarsh G",
@@ -60,13 +60,42 @@
       "OpenCV"
     ],
     "linkedin": "https://linkedin.com/in/",
-    "photo": "amrteam_photo/"
+    "photo": "amrteam_photo/adarsh.jpeg"
   },
   {
     "name": "Yashwanth N V",
     "designation": "System Engineer",
     "skills": ["Backend Development", "Python", "HTML", "CSS", "JavaScript", "Neo4j"],
     "linkedin": "https://linkedin.com/in/",
-    "photo": "amrteam_photo/"
+    "photo": "amrteam_photo/Yashwanth.jpeg"
+  },
+  {
+    "name": "S Ashwin Kumar",
+    "designation": "Computer Vision Engineer",
+    "skills": [
+      "ROS 2 / Nav2 navigation",
+      "LiDAR and visual SLAM",
+      "Sensor fusion and calibration",
+      "Fleet management and VDA 5050 integration",
+      "ISO 3691-4 safety compliance",
+      "Simulation and field commissioning",
+      "C++/Python"
+    ],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/aswin.jpeg"
+  },
+  {
+    "name": "Sathish.T",
+    "designation": "Robotics & Simulation Engineer",
+    "skills": [
+      "AMR kinematics, footprint and reach analysis",
+      "Site scan-to-CAD alignment (ICP, point clouds)",
+      "URDF/SDF and ROS 2/Nav2 simulation workflows",
+      "MCAD/ECAD integration for chassis, battery and sensor packaging",
+      "FEA/thermal model preparation and hand-off",
+      "Python/C++ automation"
+    ],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/sathish.jpeg"
   }
 ]
