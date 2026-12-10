@@ -1,9 +1,37 @@
 [
   {
-    "name": "",
-    "designation": "",
-    "skills": [],
+    "name": "Priyadharshini K",
+    "designation": "Sensor Integration Engineer",
+    "skills": ["LiDAR", "IMU", "IR", "Encoders"],
     "linkedin": "https://linkedin.com/in/",
-    "photo": "armteam_photo/"
+    "photo": "armteam_photo/priyadharshini_K.jpeg"
+  },
+  {
+    "name": "Govindraj M",
+    "designation": "Mechanical Analysis Engineer",
+    "skills": ["Load Calculation", "Stability", "Material Selection"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "armteam_photo/govindraj.jpeg"
+  },
+  {
+    "name": "Priyadharshini V",
+    "designation": "Sensor and Communication Engineer",
+    "skills": ["WiFi", "Ultrasonic", "IR", "Bluetooth"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "armteam_photo/priyadharshini_V.jpeg"
+  },
+  {
+    "name": "Viveka.M",
+    "designation": "Sensor and Communication Engineer",
+    "skills": ["WiFi", "Ultrasonic", "IR", "Bluetooth"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "armteam_photo/viveka.jpeg"
+  },
+  {
+    "name": "Sriganesh KC",
+    "designation": "Electrical Design Engineer",
+    "skills": ["Electrical Wiring", "Circuit Design"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "armteam_photo/sri_ganesh.jpeg"
   }
 ]
