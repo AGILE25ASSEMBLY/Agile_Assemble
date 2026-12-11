@@ -124,6 +124,13 @@
     "skills": ["Database Management", "Software Testing", "AI Solutions"],
     "linkedin": "https://linkedin.com/in/",
     "photo": "photos/13 Suriya.jpeg"
-  }
+  },
+  {
+    "name": "karthikeyan D",
+    "designation": "Infrastructure Management and Portal Administration",
+    "skills": ["linux administration","Database Management"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": ""
+  },
   
 ]
