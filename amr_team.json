@@ -63,6 +63,13 @@
     "photo": "amrteam_photo/adarsh.jpeg"
   },
   {
+    "name": "Subash K",
+    "designation": "AR/VR Engineer",
+    "skills": ["React", "MySQL", "Supabase", "AntiGravity", "Java"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/Subash K.jpeg"
+  },
+  {
     "name": "Yashwanth N V",
     "designation": "System Engineer",
     "skills": ["Backend Development", "Python", "HTML", "CSS", "JavaScript", "Neo4j"],
@@ -97,5 +104,12 @@
     ],
     "linkedin": "https://linkedin.com/in/",
     "photo": "amrteam_photo/sathish.jpeg"
+  },
+  {
+    "name": "Kavin Prabhakar R",
+    "designation": "CAD Modelling Engineer",
+    "skills": ["2D", "3D Model", "Assembly"],
+    "linkedin": "https://linkedin.com/in/",
+    "photo": "amrteam_photo/kavin_prabakhar.jpeg"
   }
 ]
